@@ -1,3 +1,7 @@
+import jwt from "jsonwebtoken";
+
+const JWT_SECRET = "secret";
+
 const DEFAULT_HEADER = {
   "content-type": "application/json",
   "Access-Control-Allow-Origin": "*",
@@ -18,9 +22,7 @@ function getUserFromRequest(req, res) {
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     res.writeHead(401, DEFAULT_HEADER);
-    res.end(
-      JSON.stringify({ error: "Missing or invalid Authorization header" })
-    );
+    res.end(JSON.stringify({ error: "Missing or invalid Authorization header" }));
     return null;
   }
 
@@ -33,7 +35,10 @@ function getUserFromRequest(req, res) {
     return null;
   }
 
-  return payload;
+  return payload; // contains { userId }
 }
 
 export { DEFAULT_HEADER, getUserFromRequest };
+
+
+

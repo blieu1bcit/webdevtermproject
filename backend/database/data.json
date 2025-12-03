@@ -1,4 +1,17 @@
 {
-  "users": [],
-  "tips": []
+  "users": [
+    {
+      "id": "b2a93d74-f58a-492a-8f4f-91215add8ee9",
+      "username": "avatarUser",
+      "password": "pass",
+      "profilePicture": "https://example.com/avatar.png"
+    }
+  ],
+  "tips": [
+    {
+      "id": "f55f804e-2d03-4395-a53c-65af15d61532",
+      "title": "Tip with avatar",
+      "userId": "b2a93d74-f58a-492a-8f4f-91215add8ee9"
+    }
+  ]
 }

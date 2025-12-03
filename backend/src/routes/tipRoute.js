@@ -1,30 +1,18 @@
 import { once } from "node:events";
 import { DEFAULT_HEADER, getUserFromRequest } from "../util/util.js";
-import { readDb } from "../../database/database.js";
 
-function tipRoutes({ tipService, authService }) {
+function tipRoutes({ tipService }) {
   return {
     "/tips:get": async (req, res) => {
       const user = getUserFromRequest(req, res);
       if (!user) return;
 
-      const db = await readDb();
-
-      const enrichedTips = db.tips.map((tip) => {
-        const tipUser = db.users.find((u) => u.id === tip.userId);
-        return {
-          id: tip.id,
-          title: tip.title,
-          userId: tip.userId,
-          username: tipUser?.username || "Unknown",
-          profilePicture: tipUser?.profilePicture || "",
-        };
-      });
+      const results = await tipService.findAll(user.userId);
 
       res.writeHead(200, DEFAULT_HEADER);
       return res.end(
         JSON.stringify({
-          results: enrichedTips,
+          results,
           currentUserId: user.userId,
         })
       );
@@ -49,12 +37,7 @@ function tipRoutes({ tipService, authService }) {
       });
 
       res.writeHead(201, DEFAULT_HEADER);
-      return res.end(
-        JSON.stringify({
-          id,
-          success: "Tip created successfully",
-        })
-      );
+      return res.end(JSON.stringify({ id }));
     },
 
     "/tips:put": async (req, res) => {
@@ -82,7 +65,7 @@ function tipRoutes({ tipService, authService }) {
       }
 
       res.writeHead(200, DEFAULT_HEADER);
-      return res.end(JSON.stringify({ success: "Tip updated successfully" }));
+      return res.end(JSON.stringify({ success: true }));
     },
 
     "/tips:delete": async (req, res) => {
@@ -109,9 +92,10 @@ function tipRoutes({ tipService, authService }) {
       }
 
       res.writeHead(200, DEFAULT_HEADER);
-      return res.end(JSON.stringify({ success: "Tip deleted successfully" }));
+      return res.end(JSON.stringify({ success: true }));
     },
   };
 }
 
 export default tipRoutes;
+
