@@ -35,7 +35,7 @@ function getUserFromRequest(req, res) {
     return null;
   }
 
-  return payload; // contains { userId }
+  return payload;
 }
 
 export { DEFAULT_HEADER, getUserFromRequest };

@@ -1,7 +1,7 @@
 {
   "users": [
     {
-      "id": "b2a93d74-f58a-492a-8f4f-91215add8ee9",
+      "id": "322dfc0e-3ca3-4f20-aac7-7d7d3cce5560",
       "username": "avatarUser",
       "password": "pass",
       "profilePicture": "https://example.com/avatar.png"
@@ -9,9 +9,9 @@
   ],
   "tips": [
     {
-      "id": "f55f804e-2d03-4395-a53c-65af15d61532",
+      "id": "e3a4581a-1992-4a8e-8262-a3dd1bf469c6",
       "title": "Tip with avatar",
-      "userId": "b2a93d74-f58a-492a-8f4f-91215add8ee9"
+      "userId": "322dfc0e-3ca3-4f20-aac7-7d7d3cce5560"
     }
   ]
 }
